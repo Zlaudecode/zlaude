@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { brand, socialUrl } from '@/lib/brand'
-import { Wordmark, XLogo } from './Logo'
+import { brand, githubUrl, socialUrl } from '@/lib/brand'
+import { GitHubLogo, Wordmark, XLogo } from './Logo'
 
 export function Header() {
   return (
@@ -15,6 +15,14 @@ export function Header() {
         <Link href="/api" className="px-3 py-3 text-[15px] font-medium underline-offset-4 hover:underline max-sm:hidden">
           API
         </Link>
+        <Link href="/sdk" className="px-3 py-3 text-[15px] font-medium underline-offset-4 hover:underline max-sm:hidden">
+          SDK
+        </Link>
+        {githubUrl && (
+          <a href={githubUrl} target="_blank" rel="noreferrer noopener" aria-label={`${brand.name} on GitHub`} className="inline-flex size-11 items-center justify-center">
+            <GitHubLogo />
+          </a>
+        )}
         {socialUrl && (
           <a href={socialUrl} target="_blank" rel="noreferrer noopener" aria-label={`${brand.name} on X`} className="inline-flex size-11 items-center justify-center max-[400px]:hidden">
             <XLogo />

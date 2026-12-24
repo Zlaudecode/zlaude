@@ -1,13 +1,15 @@
 {
-  "name": "zlaude",
+  "name": "zlaude-site",
   "version": "0.1.0",
-  "private": false,
+  "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types lib/*.test.ts"
+    "test": "node --test --experimental-strip-types lib/*.test.ts sdk/test/*.test.ts",
+    "test:sdk": "node --test --experimental-strip-types sdk/test/*.test.ts",
+    "sdk": "node sdk/build.mjs"
   },
   "dependencies": {
     "@cloudflare/blindrsa-ts": "^0.4.6",
@@ -28,6 +30,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "bip39": "^3.1.2",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.3.0",
     "tailwindcss": "^4.3.5",

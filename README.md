@@ -12,6 +12,8 @@
   ·
   <a href="https://zlaude.fun/api">API</a>
   ·
+  <a href="https://zlaude.fun/sdk">SDK</a>
+  ·
   <a href="https://x.com/zlaudedotfun">X</a>
 </p>
 
@@ -73,6 +75,17 @@ const claude = new Anthropic({
 Every answer includes a receipt: what Claude was sent, and what was hidden. If the hider is not sure about something, the receipt lists it under `unsure`, so your app can ask. Or set `"unsure": "hide"` and those words go black too.
 
 The API hides on our server, not on your device. The real text reaches the server, is hidden, and is not stored. That is less private than the chat.
+
+## In your terminal
+
+```bash
+npm install -g https://zlaude.fun/zlaude.tgz
+
+zlaude claude     # Claude Code
+zlaude codex      # Codex
+```
+
+Names, keys and wallets are swapped for labels on your own computer before the agent sends anything, and put back when it writes a file or runs a command. You use your own login, and nothing goes through our server. How it works and where it stops: [`sdk/`](sdk/README.md).
 
 ## What it cannot do
 

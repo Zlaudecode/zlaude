@@ -1,0 +1,13 @@
+{
+  "name": "zlaude",
+  "version": "0.1.0",
+  "description": "Hides names, keys and wallets on your computer before Claude Code or Codex sends them.",
+  "type": "module",
+  "bin": { "zlaude": "dist/cli.js" },
+  "exports": { ".": { "types": "./index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "index.d.ts"],
+  "engines": { "node": ">=22" },
+  "homepage": "https://zlaude.fun/sdk",
+  "repository": { "type": "git", "url": "git+https://github.com/Zlaudecode/zlaude.git", "directory": "sdk" },
+  "license": "MIT"
+}
