@@ -1,0 +1,470 @@
+@import 'tailwindcss';
+
+/** Clay from Claude, gold from Zcash. Black always means "Claude cannot see this". */
+@theme {
+  --color-gold: #ffc42e;
+  --color-clay: #ee6c3c;
+  --color-cream: #fff6e6;
+  --color-ink: #0b0b0a;
+  --color-paper: #ffffff;
+  --color-soft: #fff6e6;
+  --color-line: #e6dccb;
+  --color-dim: #6b6354;
+
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* The page stops at its edges: no bounce past the top or bottom, no sideways drag. */
+html {
+  background: var(--color-paper);
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+*:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-gold);
+}
+
+.big {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+/* ── the black bar ── */
+
+.bar {
+  position: relative;
+  display: inline;
+  border-radius: 2px;
+  background: var(--color-ink);
+  color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-block: 0.08em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bar[data-peek='true'] {
+  color: var(--color-paper);
+}
+
+@keyframes strike {
+  from {
+    background-size: 0% 100%;
+    color: inherit;
+  }
+  60% {
+    color: inherit;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.bar-strike {
+  background: linear-gradient(var(--color-ink), var(--color-ink)) no-repeat left / 100% 100%;
+  animation: strike 420ms var(--ease-out);
+}
+
+/* The bar in the logo slides over the name and lifts when you point at it. */
+.logo-bar {
+  transform-origin: right;
+  transition: transform 420ms var(--ease-out);
+  animation: logo-close 700ms var(--ease-out) 900ms backwards;
+}
+
+a:hover > .logo .logo-bar,
+a:focus-visible > .logo .logo-bar {
+  transform: scaleX(0);
+}
+
+@keyframes logo-close {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ── the box you type in: a textarea on top of a copy that draws the bars ── */
+
+.field {
+  position: relative;
+}
+
+.field > * {
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.field > div {
+  pointer-events: none;
+}
+
+.field > textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--color-ink);
+  outline: none;
+}
+
+.field > textarea::placeholder {
+  color: var(--color-dim);
+}
+
+.field > textarea::selection {
+  background: rgb(11 11 10 / 0.22);
+  color: transparent;
+}
+
+.field .typed-bar {
+  border-radius: 2px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.private-button {
+  animation: private-in 180ms var(--ease-out);
+}
+
+@keyframes private-in {
+  from {
+    opacity: 0;
+    translate: -50% 6px;
+  }
+}
+
+/* ── Claude's answers ── */
+
+.answer > * + * {
+  margin-top: 0.85em;
+}
+
+.answer :is(h1, h2, h3, h4) {
+  font-size: 1.06em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.answer ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+
+.answer ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+
+.answer li + li {
+  margin-top: 0.3em;
+}
+
+.answer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.answer :not(pre) > code {
+  border-radius: 4px;
+  background: var(--color-soft);
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+}
+
+.answer pre {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.answer pre mark {
+  color: var(--color-ink);
+}
+
+.answer blockquote {
+  border-left: 3px solid var(--color-ink);
+  padding-left: 1em;
+}
+
+.answer table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.answer :is(th, td) {
+  border-bottom: 1px solid var(--color-line);
+  padding: 8px 16px 8px 0;
+  text-align: left;
+}
+
+.answer mark {
+  border-radius: 2px;
+  background: var(--color-gold);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ── the mascot ── */
+
+.mascot {
+  overflow: visible;
+}
+
+.mascot-look {
+  transition: transform 140ms ease-out;
+}
+
+.mascot-eyes {
+  transform-origin: 200px 180px;
+  animation: lids 5.2s infinite;
+}
+
+@keyframes lids {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.06);
+  }
+}
+
+/* Up is quick and light, down lands with a small bounce. */
+.mascot-bar {
+  transform-origin: 200px 180px;
+  transform: translateY(-86px) rotate(-9deg) scale(0.86, 0.6);
+  transition: transform 260ms var(--ease-out);
+}
+
+.mascot[data-covered='true'] .mascot-bar {
+  transform: rotate(-3deg);
+  transition: transform 420ms cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+.mascot-arm {
+  transform-origin: 72px 232px;
+  animation: sway 3.4s ease-in-out infinite;
+}
+
+@keyframes sway {
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+.mascot-coin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coin 6s ease-in-out infinite;
+}
+
+@keyframes coin {
+  0%,
+  78%,
+  100% {
+    transform: scaleX(1);
+  }
+  84% {
+    transform: scaleX(0.05);
+  }
+  90% {
+    transform: scaleX(1);
+  }
+  95% {
+    transform: scaleX(0.05);
+  }
+}
+
+/* ── the feeding line ── */
+
+.feed {
+  container-type: inline-size;
+}
+
+.feed-queue {
+  /* The drawing has its own black, so only its light parts are kept. */
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to right, #000 88%, transparent);
+}
+
+.feed-line {
+  animation: walk 26s linear infinite;
+}
+
+@keyframes walk {
+  from {
+    transform: translateX(-50%);
+  }
+}
+
+.feed-steps {
+  animation: steps 520ms ease-in-out infinite alternate;
+}
+
+@keyframes steps {
+  to {
+    transform: translateY(-1.2%) rotate(-0.25deg);
+  }
+}
+
+.feed-paper {
+  animation: fly 7.5s linear infinite;
+  animation-delay: calc(var(--i) * -1.5s);
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) rotate(-8deg) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(13cqw, calc(-9cqw - var(--i) * 1.1cqw)) rotate(9deg) scale(1);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(33cqw, 0) rotate(38deg) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.feed-paper .secret {
+  background: linear-gradient(var(--color-ink), var(--color-ink)) no-repeat left / 0% 100%;
+  transition:
+    background-size 320ms var(--ease-out),
+    color 0ms 160ms;
+}
+
+[data-dark='true'] .feed-paper .secret {
+  background-size: 100% 100%;
+  color: transparent;
+}
+
+[data-dark='false'] .feed-eater {
+  animation: chew 640ms ease-in-out infinite alternate;
+}
+
+.feed-eater {
+  transform-origin: 50% 100%;
+}
+
+@keyframes chew {
+  to {
+    transform: scale(1.018, 0.982);
+  }
+}
+
+@keyframes hop {
+  35% {
+    transform: translateY(-9%) rotate(-3deg);
+  }
+  70% {
+    transform: translateY(0) scale(1.05, 0.94);
+  }
+}
+
+.hop {
+  animation: hop 460ms var(--ease-out);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.waiting {
+  animation: blink 1.1s steps(2, jump-none) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── the letter you read through someone else's eyes ── */
+
+.letter-secret {
+  border-radius: 2px;
+  background: linear-gradient(var(--color-ink), var(--color-ink)) no-repeat left / 0% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  overflow-wrap: anywhere;
+  transition:
+    background-size 340ms var(--ease-out),
+    color 0ms 140ms;
+}
+
+.letter-secret[data-hidden='true'] {
+  background-size: 100% 100%;
+  color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The drawing melts into the colour of its section. */
+.passes-art {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 92%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
