@@ -2,7 +2,7 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir, userInfo } from 'node:os'
-import { join } from 'node:path'
+import { delimiter, join } from 'node:path'
 import { startProxy } from './proxy.ts'
 import { Shield, type Settings } from './shield.ts'
 
@@ -104,6 +104,10 @@ async function main() {
 
   if (process.platform === 'win32') quit('Windows does not work yet. It works inside WSL.')
   const env = { ...process.env }
+  if (!(env.PATH ?? '').split(delimiter).some((folder) => existsSync(join(folder, command)))) {
+    const name = command === 'claude' ? 'Claude Code' : 'Codex'
+    quit(`${name} is not on this computer yet. Get it with:\n\n  npm install -g ${command === 'claude' ? '@anthropic-ai/claude-code' : '@openai/codex'}\n\nThen run zlaude ${command} again.`)
+  }
   let upstream: string
   if (command === 'claude') {
     const cloud = ['CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX', 'CLAUDE_CODE_USE_FOUNDRY', 'CLAUDE_CODE_USE_MANTLE'].find((name) => env[name])
