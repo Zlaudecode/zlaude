@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { buyUrl } from '@/lib/brand'
+import { buyUrl, githubUrl } from '@/lib/brand'
 import { clearDraft, peekDraft } from '@/lib/draft'
 import { MAX_HISTORY_CHARS, MAX_MESSAGE_CHARS, MIN_COINS, MOST_PER_DAY } from '@/lib/limits'
 import { collectPasses, fetchPool, savedPasses, savePasses, type Pass, type Pool } from '@/lib/passClient'
 import { followEdit, pieces, Vault, type Overrides, type Piece } from '@/lib/redact'
 import { findWallets, phantomLink, proveHolder, type Wallet } from '@/lib/wallet'
 import { Answer } from './Answer'
-import { Wordmark } from './Logo'
+import { GitHubLogo, Wordmark } from './Logo'
 import { Mascot } from './Mascot'
 import { ClaudeView, RedactField, Unsure } from './Redaction'
 
@@ -198,6 +198,11 @@ export function Chat() {
           <Link href="/how-it-works" className="px-2 py-3 text-[15px] font-medium underline-offset-4 hover:underline">
             How it works
           </Link>
+          {githubUrl && (
+            <a href={githubUrl} target="_blank" rel="noreferrer noopener" aria-label="Zlaude on GitHub" className="inline-flex size-11 items-center justify-center">
+              <GitHubLogo />
+            </a>
+          )}
           {messages.length > 0 && (
             <button type="button" onClick={startOver} className="h-10 bg-ink px-4 text-[15px] font-medium text-paper">
               Wipe chat

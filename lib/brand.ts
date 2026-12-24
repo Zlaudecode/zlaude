@@ -16,3 +16,6 @@ export const brand = {
 export const buyUrl = brand.coinMint ? `https://jup.ag/tokens/${brand.coinMint}` : ''
 
 export const socialUrl = brand.socialHandle ? `https://x.com/${brand.socialHandle}` : ''
+
+/** The public repo. Empty hides the GitHub link. */
+export const githubUrl = 'https://github.com/Zlaudecode/zlaude'
