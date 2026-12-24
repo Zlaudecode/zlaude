@@ -1,14 +1,28 @@
-# Zlaude
+<p align="center">
+  <img src="public/banner.png" alt="claude knows your secrets. it doesn't need your name." width="100%">
+</p>
 
-Claude, without your name on it.
+<h1 align="center">Zlaude</h1>
 
-Zlaude hides names, amounts, wallets, keys and other personal details before a message is sent to Claude. In the chat, the hiding happens in the browser. The answer comes back with the real words put in again.
+<p align="center">
+  Claude, without your name on it.<br>
+  <a href="https://zlaude.fun">zlaude.fun</a>
+  ·
+  <a href="https://zlaude.fun/api">API</a>
+  ·
+  <a href="https://x.com/zlaudedotfun">X</a>
+</p>
 
-This is the site behind [zlaude.fun](https://zlaude.fun).
+<p align="center">
+  <strong>$ZLAUDE</strong><br>
+  <code>54ZiZinbgHh6GLY9e2J3FGw6iTKq5tAqM1net26hmHfF</code>
+</p>
+
+Zlaude hides names, amounts, wallets, keys and other personal details before a message is sent to Claude. In the chat, the hiding happens in your browser. The answer comes back with the real words put in again.
 
 ## What it does
 
-- The chat blacks out what it finds while you type. You can tap a word, or highlight a passage and make it private.
+- The chat blacks out what it finds while you type. Tap a word, or highlight a passage and make it private.
 - When it is not sure, for example an age or a job, it asks before you send.
 - A holder signs once with a Solana wallet and gets blind passes for the day. The chat never sees the wallet.
 - The API speaks the same format as Anthropic's and OpenAI's packages. Change the base URL. With the API, the hiding happens on the server.
