@@ -1,67 +1,100 @@
 <p align="center">
-  <img src="public/banner.png" alt="claude knows your secrets. it doesn't need your name." width="100%">
+  <a href="https://zlaude.fun"><img src="public/banner.png" alt="claude knows your secrets. it doesn't need your name." width="100%"></a>
 </p>
 
 <h1 align="center">Zlaude</h1>
 
 <p align="center">
-  Claude, without your name on it.<br>
-  <a href="https://zlaude.fun">zlaude.fun</a>
-  ·
-  <a href="https://zlaude.fun/chat">chat</a>
-  ·
-  <a href="https://zlaude.fun/api">API</a>
-  ·
-  <a href="https://zlaude.fun/sdk">SDK</a>
-  ·
+  <strong>Use AI without telling it who you are.</strong><br>
+  Names, amounts, wallets and keys are hidden before the AI sees them, and put back in the answer.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Zlaudecode/zlaude/actions/workflows/test.yml"><img src="https://github.com/Zlaudecode/zlaude/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffc42e" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/node-22%2B-ffc42e" alt="Node 22 or newer">
+</p>
+
+<p align="center">
+  <a href="https://zlaude.fun">Website</a> ·
+  <a href="https://zlaude.fun/chat">Chat</a> ·
+  <a href="https://zlaude.fun/sdk">SDK</a> ·
+  <a href="https://zlaude.fun/api">API</a> ·
   <a href="https://x.com/zlaudedotfun">X</a>
 </p>
 
 <p align="center">
-  <strong>$ZLAUDE</strong><br>
+  <strong>$ZLAUDE</strong> on Solana<br>
   <code>54ZiZinbgHh6GLY9e2J3FGw6iTKq5tAqM1net26hmHfF</code>
 </p>
 
-Zlaude hides names, amounts, wallets, keys and other personal details before a message is sent to Claude. In the chat, that happens in your browser. Claude can still write the answer. It just never gets the real words.
+<img src="public/how.png" alt="You write that Sarah owes you $4,200. Claude gets labels. You see the real words." width="100%">
 
-<p align="center">
-  <img src="public/how.png" alt="You write Sarah owes me $4,200. Claude gets labels. You see the real words back in gold." width="100%">
-</p>
+## Four ways to use it
 
-## How the chat works
+| | For | Where the hiding happens | Needs the coin |
+| --- | --- | --- | --- |
+| [**Copy and paste**](#copy-and-paste) | ChatGPT, Gemini, Grok, Claude, anything with a text box | Your Mac | No |
+| [**Coding agents**](#coding-agents) | Claude Code and Codex | Your computer | No |
+| [**Chat**](#chat) | Talking to Claude on zlaude.fun | Your browser | Yes |
+| [**API**](#api) | Your own app | Our server | Yes |
 
-1. You write. While you type, the browser blacks out what it finds: names, amounts, wallets, passwords, seed phrases, addresses, workplaces and more.
-2. Claude gets labels, like `[NAME_1]` and `[AMOUNT_1]`. The same person gets the same label for the whole chat, so the answer can still make sense.
-3. Your browser puts the real words back. They turn gold, so you can see what Claude never saw. The list of what means what stays in the tab. Close the tab, and it is gone.
+## Install
 
-<p align="center">
-  <img src="public/change.png" alt="The site asks about 34, nurse and lisbon, and a landlord name is already black." width="100%">
-</p>
+```bash
+npm install -g https://zlaude.fun/zlaude.tgz
+```
 
-You stay in charge of the black bars.
+Needs Node 22 or newer. No account and no wallet.
 
-- Tap a word to hide it, or tap a black bar to let Claude see it.
-- Want a whole sentence gone? Highlight it and press **Make private**.
-- If it is not sure, for example an age, a job or a town, it asks. One tap hides it. **Hide all** hides every one of them.
-- Need help with the maths? Tap the black bar so Claude can see that amount. It cannot count a number it cannot see.
+## Copy and paste
 
-## The wallet stays out of the chat
+```bash
+zlaude clip
+```
 
-To use the chat you hold $ZLAUDE and sign once. The signature only proves the wallet holds the coin. Nothing moves.
+<img src="public/clip.png" alt="You copy a sentence with a name and an amount, and paste it with labels or with a made up person." width="100%">
 
-The browser then picks up blind passes. A pass lets you send one message. It does not carry the wallet address, so the chat never learns which wallet wrote. Passes are kept in the browser, and yesterday's passes are thrown away.
+Leave it running. Copy something private and paste it into any AI: it lands as labels. Copy the answer, and your clipboard has the real words again. Press Ctrl-C to stop.
+
+Labels can look odd in an email or a contract. With stand-ins, the AI gets a made up person instead, and the same person all the way through:
+
+```bash
+zlaude clip --stand-ins
+```
+
+Amounts, wallets and keys stay labels. A made up amount would make the AI count wrong.
+
+## Coding agents
+
+```bash
+zlaude claude     # Claude Code
+zlaude codex      # Codex
+```
+
+Agents read your whole repo: the `.env`, the customer in a test, the wallet in a comment. Zlaude swaps those for labels before anything is sent, and puts the real values back when the agent writes a file or runs a command. You use your own login, and nothing goes through our server.
+
+```bash
+zlaude check .env     # shows what would be hidden, and sends nothing
+```
+
+All options, and how to use it in your own code: [`sdk/`](sdk/README.md).
+
+## Chat
+
+[zlaude.fun/chat](https://zlaude.fun/chat) hides things while you type. Tap a word to hide it, or a black bar to show it. The list of what means what stays in the tab, and is gone when you close it.
+
+You sign once to prove your wallet holds $ZLAUDE. Nothing moves. Your browser then picks up blind passes, one for each message, so the chat never learns which wallet is writing.
 
 | Hold | Messages a day |
-| --- | ---: |
+| ---: | ---: |
 | 2,000,000 | 20 |
 | 5,000,000 | 50 |
 | 10,000,000 | 100 |
 
-The chat and the API are counted separately. Both spend from the same daily pool.
+## API
 
-## The API
-
-Point the Anthropic or OpenAI package at `https://zlaude.fun/api` and change the key. Your users write like normal. Claude gets labels. Your app gets the real words back.
+Point the Anthropic or OpenAI package at Zlaude and change the key.
 
 ```js
 import Anthropic from '@anthropic-ai/sdk'
@@ -72,47 +105,38 @@ const claude = new Anthropic({
 })
 ```
 
-Every answer includes a receipt: what Claude was sent, and what was hidden. If the hider is not sure about something, the receipt lists it under `unsure`, so your app can ask. Or set `"unsure": "hide"` and those words go black too.
-
-The API hides on our server, not on your device. The real text reaches the server, is hidden, and is not stored. That is less private than the chat.
-
-## In your terminal
-
-```bash
-npm install -g https://zlaude.fun/zlaude.tgz
-
-zlaude claude     # Claude Code
-zlaude codex      # Codex
-```
-
-Names, keys and wallets are swapped for labels on your own computer before the agent sends anything, and put back when it writes a file or runs a command. You use your own login, and nothing goes through our server. How it works and where it stops: [`sdk/`](sdk/README.md).
+Every answer comes with a receipt of what was hidden. Get a key and read the rest at [zlaude.fun/api](https://zlaude.fun/api).
 
 ## What it cannot do
 
-<p align="center">
-  <img src="public/leaves.png" alt="The browser hides names. The relay sees the black version. Claude gets labels." width="100%">
-</p>
+- **It can miss something.** A rare name, a nickname or a strange kind of key can slip through. Look before you send.
+- **Your story can still point to you**, even without your name in it.
+- **What is not hidden is read by others.** In the terminal and with copy and paste, that is the AI you use. In the chat and the API, it first goes through a relay, an outside company that says it keeps text logs for up to 2 months.
+- **The API hides on our server.** The real text reaches it, but is not stored. The other three hide on your own device.
+- **We see your IP address and which wallets pick up passes** on the website. The IP address is scrambled, and deleted within three days.
 
-- **It can miss something.** A rare name in lower case, a nickname or a small company can slip through. Look at what Claude gets before you send.
-- **Your story can still point to you.** Blacking out a name does not help if the rest of the message only fits one person.
-- **The black version is still read by others.** It goes through a relay, an outside company that says it keeps text logs for up to 2 months, and then to Anthropic. We do not control either of them.
-- **We see your IP address**, like every website. We turn it into a scrambled code to limit how many messages one connection can pick up. The code changes every day and is deleted within three days.
-- **We see which wallets pick up passes.** We have to, to check that they hold the coin. If you pick up passes and write a second later, and nobody else is here, timing can point to you.
-- **It is not affiliated with Anthropic or Zcash.**
+Zlaude is not made by or approved by Anthropic, OpenAI or Zcash.
 
-## Run it
+## Run it yourself
 
 ```bash
+git clone https://github.com/Zlaudecode/zlaude.git
+cd zlaude
 npm install
-cp .env.example .env.local
 npm test
-npm run dev
 ```
 
-Fill in `.env.local` from the comments in `.env.example`. The chat stays closed until the coin, the database, the pass key, the RPC and the relay are all set.
+For the website, copy `.env.example` to `.env.local`, fill it in and run `npm run dev`.
 
-The hiding itself is in `lib/redact.ts`. It runs in the browser for the chat, and on the server for the API. `npm test` checks the hiding, the API rules, and that a long crafted message stays fast.
+| Folder | What is in it |
+| --- | --- |
+| [`lib/redact.ts`](lib/redact.ts) | The hiding itself, shared by all four |
+| [`sdk/`](sdk) | The terminal tool and the package |
+| [`app/`](app) | The website, the chat and the API |
+| [`components/`](components) | What the website is built from |
+
+Found something it misses? [Open an issue](https://github.com/Zlaudecode/zlaude/issues) with a made up example, never your real data.
 
 ## License
 
-MIT
+[MIT](LICENSE)
