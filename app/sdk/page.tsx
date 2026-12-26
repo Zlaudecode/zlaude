@@ -7,7 +7,7 @@ import { githubUrl } from '@/lib/brand'
 
 export const metadata: Metadata = {
   title: 'SDK',
-  description: 'Use Claude Code and Codex like you always do. Names, keys and wallets are hidden on your own computer, before anything is sent.',
+  description: 'For Claude Code, Codex and every AI you can paste into. Names, keys and wallets are hidden on your own computer, before anything is sent.',
 }
 
 const START: Sample[] = [
@@ -22,6 +22,12 @@ zlaude claude`,
     code: `npm install -g https://zlaude.fun/zlaude.tgz
 
 zlaude codex`,
+  },
+  {
+    name: 'Any other AI',
+    code: `npm install -g https://zlaude.fun/zlaude.tgz
+
+zlaude clip`,
   },
   {
     name: 'Your own app',
@@ -42,6 +48,12 @@ const FILES: { file: string; before: string; real: string; label: string; after:
   { file: '.env', before: 'STRIPE_KEY=', real: 'sk_live_51Hq8Zk', label: 'ZLAUDE_SECRET_1', after: '' },
   { file: 'invoice.test.ts', before: "name: '", real: 'Sarah Jones', label: 'ZLAUDE_NAME_1', after: "'" },
   { file: 'pay.ts', before: '// treasury ', real: '7xKXtg2C...gAsU', label: 'ZLAUDE_WALLET_1', after: '' },
+]
+
+/** The same sentence, on its way to an AI. */
+const PASTES: { title: string; person: string; mail: string; code: string }[] = [
+  { title: 'With labels', person: '[NAME_1]', mail: '[EMAIL_1]', code: 'zlaude clip' },
+  { title: 'With stand-ins', person: 'Emma Clark', mail: 'emma.clark@example.com', code: 'zlaude clip --stand-ins' },
 ]
 
 const EXTRAS = [
@@ -72,7 +84,7 @@ const HONEST: [string, string][] = [
   ['Anthropic or OpenAI still know your account.', 'You use your own login. They also read everything that is not hidden, like the code itself.'],
   ['Commands run with the real values.', 'If the agent runs curl with your key, the key is sent to that address, just like without Zlaude. The same goes for MCP servers. Keep reading what you approve.'],
   ['Images and PDFs are sent as they are.', 'It cannot read those. It tells you when it happens.'],
-  ['Only what you start with zlaude.', 'Not the desktop apps and not the editor extensions. Codex also contacts OpenAI and GitHub on its own when it starts, and that does not go through here.'],
+  ['Only what you start with zlaude.', 'The desktop apps and the editor extensions are not covered, but zlaude clip works there. Codex also contacts OpenAI and GitHub on its own when it starts, and that does not go through here.'],
   ['Some things are off.', 'In Claude Code, /feedback, remote control and auto-update go around Zlaude, so they are turned off. Bedrock, Vertex and Foundry do not work. On Windows you need WSL.'],
 ]
 
@@ -110,7 +122,7 @@ export default function SdkPage() {
               <span className="block">same terminal.</span> <span className="block">the names stay home.</span>
             </h1>
             <p className="mt-6 max-w-[48ch] text-[18px] leading-[1.4] sm:text-[21px]">
-              Use Claude Code and Codex like you always do. Names, keys and wallets are hidden on your own computer, before anything is sent.
+              Use Claude Code, Codex and every AI you can paste into. Names, keys and wallets are hidden on your own computer, before anything is sent.
             </p>
           </div>
           <Mascot covered className="-mb-[2px] ml-auto w-[44%] md:w-full" />
@@ -144,6 +156,30 @@ export default function SdkPage() {
           </div>
         </section>
 
+        <section id="clip" className="scroll-mt-4 bg-gold">
+          <div className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+            <h2 className={heading}>copy. paste. in any ai.</h2>
+            <p className="mt-6 max-w-[58ch] text-[18px]">
+              ChatGPT, Gemini, Grok, anything with a text box. Copy something private, and it lands without the private parts. Copy the answer, and your real words are back.
+            </p>
+            <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
+              {PASTES.map((p) => (
+                <div key={p.title} className="border-[3px] border-ink bg-paper">
+                  <h3 className="border-b-[3px] border-ink px-5 py-3 text-[18px] font-bold">{p.title}</h3>
+                  <p className="px-5 py-5 text-[18px] leading-[1.6] [overflow-wrap:anywhere]">
+                    Write to <span className={bar}>{p.person}</span> at <span className={bar}>{p.mail}</span> about the <span className={bar}>[AMOUNT_1]</span> she owes me.
+                  </p>
+                  <pre tabIndex={0} aria-label={`Command: ${p.title}`} className="overflow-x-auto border-t-[3px] border-ink bg-cream px-5 py-3 font-mono text-[14px]">{p.code}</pre>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 max-w-[62ch] text-[18px]">
+              Stand-ins are made up people, so an email or a contract reads normally. Amounts, wallets and keys stay labels, because a made up amount would make the AI count wrong.
+            </p>
+            <p className="mt-4 max-w-[70ch] text-[15px]">Mac only for now. It covers everything you copy until you press Ctrl-C, and the terminal tells you each time what it did.</p>
+          </div>
+        </section>
+
         <section className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
           <h2 className={`${heading} mb-10`}>you can check it</h2>
           <ul>
@@ -162,7 +198,7 @@ export default function SdkPage() {
           </p>
         </section>
 
-        <section id="limits" className="scroll-mt-4 bg-gold">
+        <section id="limits" className="scroll-mt-4 bg-cream">
           <div className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
             <h2 className={`${heading} mb-10`}>what it cannot do</h2>
             <dl>

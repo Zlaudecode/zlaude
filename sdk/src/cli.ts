@@ -3,6 +3,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir, userInfo } from 'node:os'
 import { delimiter, join } from 'node:path'
+import { Clip, watch } from './clip.ts'
 import { startProxy } from './proxy.ts'
 import { Shield, type Settings } from './shield.ts'
 
@@ -13,6 +14,8 @@ const HELP = `zlaude hides names, keys and wallets before your coding agent send
 
   zlaude claude [...]     run Claude Code
   zlaude codex [...]      run Codex
+  zlaude clip             hide what you copy, so you can paste it into any AI
+  zlaude clip --stand-ins the same, with made up people instead of labels
   zlaude check <file>     show what would be hidden in a file. Sends nothing
 
 Put these before the command:
@@ -72,16 +75,47 @@ function check(shield: Shield, file: string | undefined): void {
   report(shield, 'would be hidden')
 }
 
+const ONE: Record<string, string> = { ID: 'id number', HIDDEN: 'word of your own' }
+const MANY: Record<string, string> = { ADDRESS: 'addresses', ID: 'id numbers', HIDDEN: 'words of your own' }
+
 function report(shield: Shield, what: string): void {
-  const list = Object.entries(shield.hidden).map(([kind, n]) => `${n} ${kind.toLowerCase()}`)
+  const list = Object.entries(shield.hidden).map(([kind, n]) => `${n} ${n === 1 ? ONE[kind] ?? kind.toLowerCase() : MANY[kind] ?? `${kind.toLowerCase()}s`}`)
   say(`\nzlaude: ${list.length ? `${list.join(', ')} ${what}` : `nothing ${what}`}`)
+}
+
+/** Zlaude in your copy and paste, until you press Ctrl-C. */
+async function clipboard(shield: Shield, standIns: boolean): Promise<void> {
+  if (process.platform !== 'darwin') quit('clip only works on a Mac for now.')
+  const time = () => new Date().toTimeString().slice(0, 5)
+  const values = (n: number) => `${n} private ${n === 1 ? 'thing' : 'things'}`
+  const line = (text: string) => {
+    const flat = text.replace(/\s+/g, ' ').trim()
+    return flat.length > 90 ? `${flat.slice(0, 90)}...` : flat
+  }
+  const watcher = watch(new Clip(shield, standIns), (event) => {
+    if (event === 'ready') say(`zlaude: on. copy something, then paste it into any AI. copy the answer to get the real words back\n        everything you copy goes through here until you press Ctrl-C\n`)
+    else if (event === 'secret') say(`${time()}  left alone. it came from a password manager`)
+    else if (event === 'same') say(`${time()}  found nothing private. have a look yourself before you send it`)
+    else if (event.did === 'hid') say(`${time()}  hid ${values(event.count)}. you can paste it now\n       ${line(event.text)}`)
+    else say(`${time()}  put ${values(event.count)} back. this one has your real words in it`)
+  })
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.on(signal, () => watcher.stop())
+  const code = await watcher.done
+  say('\nzlaude: off. what you copy is no longer hidden')
+  process.exit(code)
 }
 
 async function main() {
   const args = process.argv.slice(2)
   const mine: Required<Pick<Settings, 'hide' | 'show'>> = { hide: [], show: [] }
   let save = ''
+  let standIns = false
   while (args[0]?.startsWith('--') && args[0] !== '--help' && args[0] !== '--version') {
+    if (args[0] === '--stand-ins') {
+      standIns = true
+      args.shift()
+      continue
+    }
     const [flag, value] = args.splice(0, 2)
     if (!value) quit(`${flag} needs a value.`)
     if (flag === '--hide') mine.hide.push(value)
@@ -96,11 +130,17 @@ async function main() {
 
   const home = readList(join(homedir(), '.zlaude.json'), true)
   const here = process.cwd() === homedir() ? {} : readList(join(process.cwd(), '.zlaude.json'), false)
-  const shield = new Shield({ hide: [...(home.hide ?? []), ...(here.hide ?? []), ...mine.hide], show: [...(home.show ?? []), ...mine.show] })
+  const shield = new Shield({ mode: command === 'clip' ? 'all' : 'code', hide: [...(home.hide ?? []), ...(here.hide ?? []), ...mine.hide], show: [...(home.show ?? []), ...mine.show] })
   learnOwner(shield)
 
   if (command === 'check') return check(shield, args[0])
-  if (command !== 'claude' && command !== 'codex') return quit(`I can run claude or codex, not ${command}.`)
+  if (command === 'clip') {
+    const extra = args.find((arg) => arg !== '--stand-ins')
+    if (extra) quit(`${extra} is not something clip knows. Try zlaude --help`)
+    return clipboard(shield, standIns || args.includes('--stand-ins'))
+  }
+  if (standIns) quit('--stand-ins only works with clip.')
+  if (command !== 'claude' && command !== 'codex') return quit(`I can run claude or codex, or clip. Not ${command}.`)
 
   if (process.platform === 'win32') quit('Windows does not work yet. It works inside WSL.')
   const env = { ...process.env }

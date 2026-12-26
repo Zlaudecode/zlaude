@@ -1,17 +1,38 @@
 # Zlaude for your terminal
 
-Use Claude Code and Codex like you always do. Names, keys and wallets are swapped for labels on your own computer, before anything is sent. When the answer comes back, the real values are put back in.
+Names, keys and wallets are swapped for labels on your own computer, before an AI sees them. When the answer comes back, the real values are put back in.
 
 ```bash
 npm install -g https://zlaude.fun/zlaude.tgz
 
 zlaude claude     # instead of claude
 zlaude codex      # instead of codex
+zlaude clip       # hides what you copy, for every other AI
 ```
 
-You need Node 22 or newer, and Claude Code or Codex. You use your own login. There is no Zlaude account and no wallet, and nothing goes through our server.
+You need Node 22 or newer. For the first two you also need Claude Code or Codex, and you use your own login. There is no Zlaude account and no wallet, and nothing goes through our server.
 
-## What happens
+## Copy and paste
+
+`zlaude clip` watches your clipboard until you press Ctrl-C. Mac only for now.
+
+1. Copy something private. The clipboard now holds labels, like `[NAME_1]` and `[AMOUNT_1]`.
+2. Paste it into any AI.
+3. Copy the answer. The clipboard now holds the real words.
+
+With `zlaude clip --stand-ins`, names, emails and phone numbers become a made up person instead of a label. Sarah Miller is Emma Clark all the way through. Amounts, wallets and keys stay labels.
+
+Good to know:
+
+- **It covers everything you copy while it runs**, not only what is meant for an AI. Stop it when you are done.
+- **The terminal tells you what happened each time.** Wait for the line before you paste.
+- **An answer you copied has your real words in it.** To send it to an AI again, copy it once more first.
+- **With stand-ins, a real Emma can be taken for the made up one** if you copy a new text about her later. Zlaude then thinks it is an answer, says that it put something back, and hides nothing in it. Use labels if that matters.
+- **Passwords from a password manager are left alone**, so you can still log in.
+- **Bold text and links become plain text** when something is hidden. Images are left as they are.
+- **The list is only in memory.** After you stop, old labels cannot be turned back.
+
+## Coding agents
 
 Your `.env` says `STRIPE_KEY=sk_live_51Hq...`. The model reads `STRIPE_KEY=ZLAUDE_SECRET_1`. When it writes `ZLAUDE_SECRET_1` in a file or a command, your computer puts the real key back first. So the file on your disk is right, and the model never saw the key.
 
@@ -63,7 +84,7 @@ The OpenAI package takes `fetch` the same way. Make a new `zlaude()` for each co
 - **Commands run with the real values.** If the agent runs `curl` with your key, the key is sent there, just like without Zlaude. The same goes for MCP servers. Keep reading what you approve.
 - **Images and PDFs are sent as they are.** It tells you when that happens.
 - **Half a secret is not recognised**, like the output of `head -c 10 .env`.
-- **It only works in what you start with `zlaude`.** Not in the desktop apps or the editor extensions.
+- **`zlaude claude` and `zlaude codex` only cover what you start with them**, not the desktop apps or the editor extensions. Use `zlaude clip` there.
 - **Codex contacts OpenAI and GitHub on its own when it starts.** That does not go through Zlaude.
 - **`/feedback`, remote control and auto-update are off in Claude Code**, because they go around Zlaude.
 - **Bedrock, Vertex and Foundry are not supported**, and neither is Windows without WSL.

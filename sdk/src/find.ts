@@ -6,7 +6,7 @@ import { detect, type Kind, type Span } from '../../lib/redact.ts'
  * `code` is for coding agents: it adds rules for keys and .env files, and drops
  * the rules that hit ordinary code, like @types/node, Token.sol or $1.
  */
-export type Mode = 'code' | 'text'
+export type Mode = 'text' | 'code' | 'all'
 
 /** Capitalized words that are both a first name and something you meet in a repo. */
 const TECH = new Set(
@@ -137,7 +137,7 @@ export function find(source: string, mode: Mode = 'code'): Span[] {
       if (line > at) end = line + 1
     }
     const part = text.slice(at, end)
-    for (const span of detect(part)) if (fitsCode(part, span)) add(at + span.start, at + span.end, span.kind)
+    for (const span of detect(part)) if (mode === 'all' || fitsCode(part, span)) add(at + span.start, at + span.end, span.kind)
     at = end
   }
   return spans.sort((a, b) => a.start - b.start)

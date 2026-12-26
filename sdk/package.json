@@ -1,7 +1,7 @@
 {
   "name": "zlaude",
-  "version": "0.1.1",
-  "description": "Hides names, keys and wallets on your computer before Claude Code or Codex sends them.",
+  "version": "0.2.0",
+  "description": "Hides names, keys and wallets on your own computer, before an AI sees them. For Claude Code, Codex and anything you can paste into.",
   "type": "module",
   "bin": { "zlaude": "dist/cli.js" },
   "exports": { ".": { "types": "./index.d.ts", "default": "./dist/index.js" } },
